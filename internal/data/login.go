@@ -6,10 +6,10 @@ type LoginData struct {
 }
 
 type AuthLoginResponse struct {
-	Id     string
-	Name   string
-	Login  string
-	Rights []string
+	Id     string   `json:"id"`
+	Name   string   `json:"name"`
+	Login  string   `json:"login"`
+	Rights []string `json:"rights"`
 }
 
 type LoggedUser struct {

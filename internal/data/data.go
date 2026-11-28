@@ -5,12 +5,13 @@ import (
 )
 
 type ConfigData struct {
-	Version         string         `json:"version"`
-	Context         string         `json:"context"`
-	Auth            string         `json:"auth"`
-	TokenTTLSeconds int            `json:"tokenTTLSeconds"`
-	Database        DatabaseConfig `json:"database"`
-	Server          ServerConfig   `json:"server"`
+	Version             string         `json:"version"`
+	Context             string         `json:"context"`
+	Auth                string         `json:"auth"`
+	TokenTTLSeconds     int            `json:"tokenTTLSeconds"`
+	AccessRightRequired string         `json:"accessRightRequired"`
+	Database            DatabaseConfig `json:"database"`
+	Server              ServerConfig   `json:"server"`
 }
 
 type DatabaseConfig struct {

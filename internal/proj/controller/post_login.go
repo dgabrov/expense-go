@@ -3,8 +3,10 @@ package controller
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
+	"slices"
 	"time"
 
 	"github.com/dgabrov/expense-go/internal/data"
@@ -68,6 +70,10 @@ func (c *loginController) process(w http.ResponseWriter, r *http.Request) (*data
 	var user data.AuthLoginResponse
 	if err := json.NewDecoder(authResp.Body).Decode(&user); err != nil {
 		return nil, fmt.Errorf("parsing auth response: %w", err)
+	}
+
+	if !slices.Contains(user.Rights, c.cfg.AccessRightRequired) {
+		return nil, errors.New("you cannot access expense application")
 	}
 
 	session := data.Session{

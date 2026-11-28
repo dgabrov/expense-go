@@ -3,6 +3,7 @@
   "context": "/expbck",
   "auth": "https://cbox.info/abax/loginNoToken",
   "tokenTTLSeconds": 1200,
+  "accessRightRequired": "expense",
   "database": {
     "host": "localhost",
     "port": 3306,
